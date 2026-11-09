@@ -113,16 +113,6 @@ just site-serve    # Preview the Eleventy site
 
 If a workflow only exists as a shell snippet in a doc, it's not really a workflow yet — promote it to `just`.
 
-### Output compression: rtk and tokf
-
-When available, use `rtk` (Rust Token Killer) and `tokf` (per-project filter) to compress noisy command output before it reaches the agent's context. Both are transparent: agents call commands normally and the wrappers handle compression.
-
-- **rtk** is the global baseline (npm/git/build output → 60–90% token reduction)
-- **tokf** is per-project for repo-specific noise patterns
-- Available? Use them. Not installed? Don't block on it.
-
-See `dm-work:output-compression` for setup.
-
 ### Pause-for-review cadence
 
 After every **M or larger** feature lands (M+ bead closed, code merged), pause and run a review pass before starting the next M+ chunk. Either:
