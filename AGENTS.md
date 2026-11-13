@@ -117,7 +117,7 @@ If a workflow only exists as a shell snippet in a doc, it's not really a workflo
 
 After every **M or larger** feature lands (M+ bead closed, code merged), pause and run a review pass before starting the next M+ chunk. Either:
 
-- `/dm-work:review` for parallel arch/code/security reviewers, or
+- native `/code-review` over the range, or
 - A generic subagent review of the recent diff with explicit scope ("read ONLY the diff and the OWN files"), plus an optional Codex second-opinion via the codex plugin for cross-model coverage
 
 The goal is to catch drift, accumulated debt, and integration gaps before they compound. XS/S work doesn't need this; M+ does.
@@ -154,22 +154,12 @@ At session start, activate one of these based on your coordination needs:
 | Situation | Skill | Mechanism |
 |-----------|-------|-----------|
 | Standard delegation | `dm-work:orchestrator` | Task() subagents |
-| Complex multi-agent work | `dm-team:lead` | [Agent Teams](https://code.claude.com/docs/en/agent-teams) |
-
-Both establish delegation thresholds, quality gates, and file ownership boundaries. See the "Teams vs Subagents vs Direct" table inside `dm-team:lead` for the decision framework. Agent Teams requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in settings.json.
 
 If you are a **subagent** (delegated by an orchestrator), activate `dm-work:subagent`.
-If you are a **teammate** (in an Agent Teams configuration), activate `dm-team:teammate`.
 
 ### Worktrees
 
-When creating worktrees for isolated feature work, place them under `.worktrees/` in the repo root. Ensure `.worktrees/` is in `.gitignore` before creating:
-
-```bash
-git check-ignore -q .worktrees/ || echo '.worktrees/' >> .gitignore
-```
-
-See `dm-work:worktrees` for the full workflow (create → quality gates → user sign-off → merge).
+Put worktrees outside the repo, at `../timbers.wt/<branch>`, with the folder named for its branch (`git worktree add ../timbers.wt/<branch> -b <branch>`). Never nest them inside the repo: test runners, bundlers and file watchers crawl nested copies, and `.gitignore` does not stop them. Whoever creates a worktree removes it once its work has landed.
 
 ---
 
