@@ -149,14 +149,6 @@ Repo-wide conventions worth stating once (not covered by injections):
 
 **You are an orchestrator, not an implementer.**
 
-At session start, activate one of these based on your coordination needs:
-
-| Situation | Skill | Mechanism |
-|-----------|-------|-----------|
-| Standard delegation | `dm-work:orchestrator` | Task() subagents |
-
-If you are a **subagent** (delegated by an orchestrator), activate `dm-work:subagent`.
-
 ### Worktrees
 
 Put worktrees outside the repo, at `../timbers.wt/<branch>`, with the folder named for its branch (`git worktree add ../timbers.wt/<branch> -b <branch>`). Never nest them inside the repo: test runners, bundlers and file watchers crawl nested copies, and `.gitignore` does not stop them. Whoever creates a worktree removes it once its work has landed.
@@ -171,8 +163,6 @@ Apply these skills proactively during development:
 |-------|---------------|
 | `dm-lang:go-pro` | All Go code — patterns, error handling, package design |
 | `dm-arch:solid-architecture` | Module boundaries, interfaces, composition |
-| `dm-work:tdd` | Before implementing any feature — test first |
-| `dm-work:debugging` | When encountering failures — investigate before fixing |
 
 ---
 
